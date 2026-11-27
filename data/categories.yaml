@@ -1,0 +1,204 @@
+# Semantic presentation categories and regional/domain presets.
+# Each preset can pick either a concrete `unit` OR an algebraic `expr`
+# evaluated from other categories in the active profile.
+
+categories:
+  distance_small:
+    canonical: metre
+    allowed: [millimetre, centimetre, metre, inch]
+    presets:
+      metric_au: { unit: centimetre, decimals: 1 }
+      nautical:  { unit: centimetre, decimals: 1 }
+      imperial:  { unit: inch, decimals: 1 }
+
+  distance:
+    canonical: metre
+    allowed: [metre, foot, fathom]
+    presets:
+      metric_au: { unit: metre, decimals: 1, prefix_mode: fixed }
+      nautical:  { unit: metre, decimals: 1, prefix_mode: fixed }
+      imperial:  { unit: foot, decimals: 1 }
+
+  distance_large:
+    canonical: metre
+    allowed: [kilometre, nautical_mile, mile, metre]
+    presets:
+      metric_au: { unit: kilometre, decimals: 1 }
+      nautical:  { unit: nautical_mile, decimals: 1 }
+      imperial:  { unit: mile, decimals: 1 }
+
+  depth:
+    canonical: metre
+    allowed: [metre, foot, fathom]
+    presets:
+      metric_au: { unit: metre, decimals: 1, prefix_mode: fixed }
+      nautical:  { unit: metre, decimals: 1, prefix_mode: fixed }
+      imperial:  { unit: foot, decimals: 1 }
+
+  time_short:
+    canonical: second
+    allowed: [millisecond, second]
+    presets:
+      metric_au: { unit: millisecond, decimals: 0 }
+      nautical:  { unit: millisecond, decimals: 0 }
+      imperial:  { unit: millisecond, decimals: 0 }
+
+  duration:
+    canonical: second
+    allowed: [second, minute, hour]
+    presets:
+      metric_au: { unit: second, decimals: 0, prefix_mode: fixed }
+      nautical:  { unit: second, decimals: 0, prefix_mode: fixed }
+      imperial:  { unit: second, decimals: 0, prefix_mode: fixed }
+
+  time_hours:
+    canonical: second
+    allowed: [hour, minute, second]
+    presets:
+      metric_au: { unit: hour, decimals: 1 }
+      nautical:  { unit: hour, decimals: 1 }
+      imperial:  { unit: hour, decimals: 1 }
+
+  mass:
+    canonical: kilogram
+    allowed: [gram, kilogram, tonne, pound]
+    presets:
+      metric_au: { unit: kilogram, decimals: 1 }
+      nautical:  { unit: kilogram, decimals: 1 }
+      imperial:  { unit: pound, decimals: 1 }
+
+  speed:
+    canonical: metre_per_second
+    allowed: [kilometre_per_hour, metre_per_second, knot, mile_per_hour]
+    presets:
+      metric_au: { expr: "distance_large / time_hours", decimals: 1 }
+      nautical:  { unit: knot, decimals: 1 }
+      imperial:  { expr: "distance_large / time_hours", decimals: 1 }
+
+  speed_vessel:
+    canonical: metre_per_second
+    allowed: [knot, kilometre_per_hour, metre_per_second, mile_per_hour]
+    presets:
+      metric_au: { unit: kilometre_per_hour, decimals: 1 }
+      nautical:  { unit: knot, decimals: 1 }
+      imperial:  { unit: knot, decimals: 1 }
+
+  acceleration:
+    canonical: metre_per_second_squared
+    allowed: [metre_per_second_squared, standard_gravity]
+    presets:
+      metric_au: { unit: metre_per_second_squared, decimals: 2 }
+      nautical:  { unit: metre_per_second_squared, decimals: 2 }
+      imperial:  { unit: standard_gravity, decimals: 2 }
+
+  volume:
+    canonical: cubic_metre
+    allowed: [litre, millilitre, cubic_metre, gallon_us, gallon_imp]
+    presets:
+      metric_au: { unit: litre, decimals: 1 }
+      nautical:  { unit: litre, decimals: 1 }
+      imperial:  { unit: gallon_us, decimals: 1 }
+
+  volume_rate:
+    canonical: cubic_metre_per_second
+    allowed: [litre_per_hour, cubic_metre_per_second, gallon_us_per_hour]
+    presets:
+      metric_au: { expr: "volume / time_hours", decimals: 1 }
+      nautical:  { expr: "volume / time_hours", decimals: 1 }
+      imperial:  { expr: "volume / time_hours", decimals: 1 }
+
+  fuel_economy:
+    canonical: cubic_metre_per_metre
+    allowed: [litre_per_100km, litre_per_nautical_mile, km_per_litre, mpg_us, mpg_imp]
+    presets:
+      metric_au: { expr: "volume / (100 * distance_large)", decimals: 1 }
+      nautical:  { expr: "volume / distance_large", decimals: 2 }
+      imperial:  { unit: mpg_us, decimals: 1 }
+
+  temperature:
+    canonical: kelvin
+    allowed: [celsius, fahrenheit, kelvin]
+    presets:
+      metric_au: { unit: celsius, decimals: 1 }
+      nautical:  { unit: celsius, decimals: 1 }
+      imperial:  { unit: fahrenheit, decimals: 1 }
+
+  pressure:
+    canonical: pascal
+    allowed: [kilopascal, bar, psi, pascal]
+    presets:
+      metric_au: { unit: kilopascal, decimals: 1 }
+      nautical:  { unit: kilopascal, decimals: 1 }
+      imperial:  { unit: psi, decimals: 1 }
+
+  pressure_barometric:
+    canonical: pascal
+    allowed: [hectopascal, kilopascal, inch_hg]
+    presets:
+      metric_au: { unit: hectopascal, decimals: 1 }
+      nautical:  { unit: hectopascal, decimals: 1 }
+      imperial:  { unit: inch_hg, decimals: 2 }
+
+  voltage:
+    canonical: volt
+    allowed: [volt]
+    presets:
+      metric_au: { unit: volt, decimals: 2, prefix_mode: fixed }
+      nautical:  { unit: volt, decimals: 2, prefix_mode: fixed }
+      imperial:  { unit: volt, decimals: 2, prefix_mode: fixed }
+
+  current:
+    canonical: ampere
+    allowed: [ampere]
+    presets:
+      metric_au: { unit: ampere, decimals: 2, prefix_mode: auto_si }
+      nautical:  { unit: ampere, decimals: 2, prefix_mode: auto_si }
+      imperial:  { unit: ampere, decimals: 2, prefix_mode: auto_si }
+
+  charge:
+    canonical: coulomb
+    allowed: [ampere_hour, coulomb]
+    presets:
+      metric_au: { unit: ampere_hour, decimals: 2, prefix_mode: auto_si }
+      nautical:  { unit: ampere_hour, decimals: 2, prefix_mode: auto_si }
+      imperial:  { unit: ampere_hour, decimals: 2, prefix_mode: auto_si }
+
+  power:
+    canonical: watt
+    allowed: [watt, kilowatt]
+    presets:
+      metric_au: { unit: watt, decimals: 1, prefix_mode: auto_si }
+      nautical:  { unit: watt, decimals: 1, prefix_mode: auto_si }
+      imperial:  { unit: watt, decimals: 1, prefix_mode: auto_si }
+
+  energy:
+    canonical: joule
+    allowed: [watt_hour, kilowatt_hour, joule]
+    presets:
+      metric_au: { unit: kilowatt_hour, decimals: 2 }
+      nautical:  { unit: kilowatt_hour, decimals: 2 }
+      imperial:  { unit: kilowatt_hour, decimals: 2 }
+
+  rotational_speed:
+    canonical: hertz
+    allowed: [rpm, hertz]
+    presets:
+      metric_au: { unit: rpm, decimals: 0 }
+      nautical:  { unit: rpm, decimals: 0 }
+      imperial:  { unit: rpm, decimals: 0 }
+
+  angle:
+    canonical: radian
+    allowed: [degree, radian]
+    presets:
+      metric_au: { unit: degree, decimals: 1 }
+      nautical:  { unit: degree, decimals: 0 }
+      imperial:  { unit: degree, decimals: 1 }
+
+  percentage:
+    canonical: ratio
+    allowed: [percent, ratio, ppm]
+    presets:
+      metric_au: { unit: percent, decimals: 0 }
+      nautical:  { unit: percent, decimals: 0 }
+      imperial:  { unit: percent, decimals: 0 }

@@ -1,0 +1,422 @@
+# Canonical physical units relative to SI coherent units.
+# Linear / affine:   si = value * scale + offset
+# Reciprocal:        si = scale / value
+
+units:
+  # --- Length (SI base: metre) ---
+  metre:
+    symbol: "m"
+    dimension: { length: 1 }
+    scale: 1.0
+    prefixable: true
+    default_decimals: 1
+
+  centimetre:
+    symbol: "cm"
+    dimension: { length: 1 }
+    scale: 0.01
+    default_decimals: 1
+
+  millimetre:
+    symbol: "mm"
+    dimension: { length: 1 }
+    scale: 0.001
+    default_decimals: 0
+
+  kilometre:
+    symbol: "km"
+    dimension: { length: 1 }
+    scale: 1000.0
+    default_decimals: 1
+
+  nautical_mile:
+    symbol: "NM"
+    dimension: { length: 1 }
+    scale: 1852.0
+    default_decimals: 1
+
+  mile:
+    symbol: "mi"
+    dimension: { length: 1 }
+    scale: 1609.344
+    default_decimals: 1
+
+  foot:
+    symbol: "ft"
+    dimension: { length: 1 }
+    scale: 0.3048
+    default_decimals: 1
+
+  inch:
+    symbol: "in"
+    dimension: { length: 1 }
+    scale: 0.0254
+    default_decimals: 1
+
+  fathom:
+    symbol: "ftm"
+    dimension: { length: 1 }
+    scale: 1.8288
+    default_decimals: 1
+
+  # --- Time (SI base: second) ---
+  second:
+    symbol: "s"
+    dimension: { time: 1 }
+    scale: 1.0
+    prefixable: true
+    default_decimals: 1
+
+  millisecond:
+    symbol: "ms"
+    dimension: { time: 1 }
+    scale: 0.001
+    default_decimals: 0
+
+  minute:
+    symbol: "min"
+    dimension: { time: 1 }
+    scale: 60.0
+    default_decimals: 1
+
+  hour:
+    symbol: "h"
+    dimension: { time: 1 }
+    scale: 3600.0
+    default_decimals: 1
+
+  # --- Mass (SI base: kilogram) ---
+  kilogram:
+    symbol: "kg"
+    dimension: { mass: 1 }
+    scale: 1.0
+    default_decimals: 1
+
+  gram:
+    symbol: "g"
+    dimension: { mass: 1 }
+    scale: 0.001
+    prefixable: true
+    default_decimals: 1
+
+  tonne:
+    symbol: "t"
+    dimension: { mass: 1 }
+    scale: 1000.0
+    default_decimals: 2
+
+  pound:
+    symbol: "lb"
+    dimension: { mass: 1 }
+    scale: 0.45359237
+    default_decimals: 1
+
+  # --- Speed (SI: m/s) ---
+  metre_per_second:
+    symbol: "m/s"
+    dimension: { length: 1, time: -1 }
+    scale: 1.0
+    default_decimals: 1
+
+  kilometre_per_hour:
+    symbol: "km/h"
+    dimension: { length: 1, time: -1 }
+    scale: 0.2777777777777778
+    default_decimals: 1
+
+  knot:
+    symbol: "kn"
+    dimension: { length: 1, time: -1 }
+    scale: 0.5144444444444445
+    default_decimals: 1
+
+  mile_per_hour:
+    symbol: "mph"
+    dimension: { length: 1, time: -1 }
+    scale: 0.44704
+    default_decimals: 1
+
+  # --- Acceleration (SI: m/s^2) ---
+  metre_per_second_squared:
+    symbol: "m/s²"
+    ascii_symbol: "m/s^2"
+    dimension: { length: 1, time: -2 }
+    scale: 1.0
+    default_decimals: 2
+
+  standard_gravity:
+    symbol: "g"
+    dimension: { length: 1, time: -2 }
+    scale: 9.80665
+    default_decimals: 2
+
+  # --- Volume (SI: m^3) ---
+  cubic_metre:
+    symbol: "m³"
+    ascii_symbol: "m^3"
+    dimension: { length: 3 }
+    scale: 1.0
+    default_decimals: 2
+
+  litre:
+    symbol: "L"
+    dimension: { length: 3 }
+    scale: 0.001
+    default_decimals: 1
+
+  millilitre:
+    symbol: "mL"
+    dimension: { length: 3 }
+    scale: 1.0e-6
+    default_decimals: 0
+
+  gallon_us:
+    symbol: "gal"
+    dimension: { length: 3 }
+    scale: 0.003785411784
+    default_decimals: 1
+
+  gallon_imp:
+    symbol: "gal(UK)"
+    dimension: { length: 3 }
+    scale: 0.00454609
+    default_decimals: 1
+
+  # --- Volume Flow Rate (SI: m^3/s) ---
+  cubic_metre_per_second:
+    symbol: "m³/s"
+    ascii_symbol: "m^3/s"
+    dimension: { length: 3, time: -1 }
+    scale: 1.0
+    default_decimals: 4
+
+  litre_per_hour:
+    symbol: "L/h"
+    dimension: { length: 3, time: -1 }
+    scale: 2.7777777777777776e-7
+    default_decimals: 1
+
+  gallon_us_per_hour:
+    symbol: "gph"
+    dimension: { length: 3, time: -1 }
+    scale: 1.0515032733333333e-6
+    default_decimals: 1
+
+  # --- Fuel Economy (canonical SI: m^3/m = m^2) ---
+  cubic_metre_per_metre:
+    symbol: "m³/m"
+    ascii_symbol: "m^3/m"
+    dimension: { length: 2 }
+    scale: 1.0
+    default_decimals: 6
+
+  litre_per_100km:
+    symbol: "L/100km"
+    dimension: { length: 2 }
+    scale: 1.0e-8
+    default_decimals: 1
+
+  litre_per_nautical_mile:
+    symbol: "L/NM"
+    dimension: { length: 2 }
+    scale: 5.399568034557235e-7
+    default_decimals: 2
+
+  km_per_litre:
+    symbol: "km/L"
+    dimension: { length: 2 }
+    transform: reciprocal
+    scale: 1.0e-6
+    default_decimals: 1
+
+  mpg_us:
+    symbol: "MPG"
+    dimension: { length: 2 }
+    transform: reciprocal
+    scale: 2.352145833333333e-6
+    default_decimals: 1
+
+  mpg_imp:
+    symbol: "MPG(UK)"
+    dimension: { length: 2 }
+    transform: reciprocal
+    scale: 2.8248093633182215e-6
+    default_decimals: 1
+
+  # --- Temperature (SI base: kelvin) ---
+  kelvin:
+    symbol: "K"
+    dimension: { temperature: 1 }
+    scale: 1.0
+    offset: 0.0
+    default_decimals: 1
+
+  celsius:
+    symbol: "°C"
+    ascii_symbol: "C"
+    dimension: { temperature: 1 }
+    scale: 1.0
+    offset: 273.15
+    default_decimals: 1
+
+  fahrenheit:
+    symbol: "°F"
+    ascii_symbol: "F"
+    dimension: { temperature: 1 }
+    scale: 0.5555555555555556
+    offset: 255.3722222222222
+    default_decimals: 1
+
+  # --- Pressure (SI: pascal) ---
+  pascal:
+    symbol: "Pa"
+    dimension: { length: -1, mass: 1, time: -2 }
+    scale: 1.0
+    prefixable: true
+    default_decimals: 0
+
+  hectopascal:
+    symbol: "hPa"
+    dimension: { length: -1, mass: 1, time: -2 }
+    scale: 100.0
+    default_decimals: 1
+
+  kilopascal:
+    symbol: "kPa"
+    dimension: { length: -1, mass: 1, time: -2 }
+    scale: 1000.0
+    default_decimals: 1
+
+  bar:
+    symbol: "bar"
+    dimension: { length: -1, mass: 1, time: -2 }
+    scale: 100000.0
+    default_decimals: 2
+
+  psi:
+    symbol: "psi"
+    dimension: { length: -1, mass: 1, time: -2 }
+    scale: 6894.757293168361
+    default_decimals: 1
+
+  inch_hg:
+    symbol: "inHg"
+    dimension: { length: -1, mass: 1, time: -2 }
+    scale: 3386.389
+    default_decimals: 2
+
+  # --- Electrical (SI base current: ampere) ---
+  volt:
+    symbol: "V"
+    dimension: { length: 2, mass: 1, time: -3, current: -1 }
+    scale: 1.0
+    prefixable: true
+    default_decimals: 2
+
+  ampere:
+    symbol: "A"
+    dimension: { current: 1 }
+    scale: 1.0
+    prefixable: true
+    default_decimals: 2
+
+  watt:
+    symbol: "W"
+    dimension: { length: 2, mass: 1, time: -3 }
+    scale: 1.0
+    prefixable: true
+    default_decimals: 1
+
+  kilowatt:
+    symbol: "kW"
+    dimension: { length: 2, mass: 1, time: -3 }
+    scale: 1000.0
+    default_decimals: 2
+
+  coulomb:
+    symbol: "C"
+    dimension: { time: 1, current: 1 }
+    scale: 1.0
+    default_decimals: 0
+
+  ampere_hour:
+    symbol: "Ah"
+    dimension: { time: 1, current: 1 }
+    scale: 3600.0
+    prefixable: true
+    default_decimals: 2
+
+  joule:
+    symbol: "J"
+    dimension: { length: 2, mass: 1, time: -2 }
+    scale: 1.0
+    prefixable: true
+    default_decimals: 1
+
+  watt_hour:
+    symbol: "Wh"
+    dimension: { length: 2, mass: 1, time: -2 }
+    scale: 3600.0
+    prefixable: true
+    default_decimals: 1
+
+  kilowatt_hour:
+    symbol: "kWh"
+    dimension: { length: 2, mass: 1, time: -2 }
+    scale: 3600000.0
+    default_decimals: 2
+
+  ohm:
+    symbol: "Ω"
+    ascii_symbol: "ohm"
+    dimension: { length: 2, mass: 1, time: -3, current: -2 }
+    scale: 1.0
+    prefixable: true
+    default_decimals: 1
+
+  # --- Frequency / Rotational Speed (SI: Hz = s^-1) ---
+  hertz:
+    symbol: "Hz"
+    dimension: { time: -1 }
+    scale: 1.0
+    prefixable: true
+    default_decimals: 1
+
+  rpm:
+    symbol: "rpm"
+    dimension: { time: -1 }
+    scale: 0.016666666666666666
+    default_decimals: 0
+
+  # --- Angle (SI: radian) ---
+  radian:
+    symbol: "rad"
+    dimension: { angle: 1 }
+    scale: 1.0
+    default_decimals: 2
+
+  degree:
+    symbol: "°"
+    ascii_symbol: "deg"
+    dimension: { angle: 1 }
+    scale: 0.017453292519943295
+    default_decimals: 1
+
+  # --- Dimensionless ---
+  ratio:
+    symbol: ""
+    dimension: {}
+    scale: 1.0
+    default_decimals: 2
+
+  percent:
+    symbol: "%"
+    dimension: {}
+    scale: 0.01
+    default_decimals: 0
+
+  ppm:
+    symbol: "ppm"
+    dimension: {}
+    scale: 1.0e-6
+    default_decimals: 0

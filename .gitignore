@@ -1,0 +1,13 @@
+target/
+Cargo.lock
+**/*.rs.bk
+*.pdb
+
+# Editor & OS
+.DS_Store
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+.claude/
